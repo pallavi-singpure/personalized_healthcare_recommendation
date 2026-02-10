@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Recommendation System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80"
+             class="banner" alt="Doctor reviewing digital healthcare data">
+        <h1>Personalized Healthcare Recommendation</h1>
+    </header>
+
+    <section class="blog-section">
+        <div class="blog-card">
+            <img src="https://images.unsplash.com/photo-1504813184591-01592f259ff2?auto=format&fit=crop&w=400&q=80" alt="RFM Analysis Concept">
+            <div class="blog-content">
+                <h2>Understanding RFM Analysis</h2>
+                <p>
+                    Our system utilizes <strong>Recency, Frequency, and Monetary (RFM)</strong>
+                    metrics combined with engagement duration to identify high-priority patients.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-container">
+        <form method="post" action="/predict">
+            <div class="form-group">
+                <label for="Recency">Recency (Days since last visit)</label>
+                <input type="number" id="Recency" name="Recency" placeholder="e.g. 15" required>
+            </div>
+
+            <div class="form-group">
+                <label for="Frequency">Frequency (Total visits)</label>
+                <input type="number" id="Frequency" name="Frequency" placeholder="e.g. 5" required>
+            </div>
+
+            <div class="form-group">
+                <label for="Monetary">Monetary (Total Spend)</label>
+                <input type="number" id="Monetary" name="Monetary" placeholder="e.g. 1200" required>
+            </div>
+
+            <div class="form-group">
+                <label for="Time">Time (Engagement Duration)</label>
+                <input type="number" id="Time" name="Time" placeholder="e.g. 180" required>
+            </div>
+
+            <button type="submit" class="btn-predict">Analyze Patient Data</button>
+        </form>
+    </section>
+
+    {% if result %}
+    <div class="result-card animate-up">
+        <span class="status-label">Prediction Result</span>
+        <h2>{{ result }}</h2>
+        <div class="prob-bar-container">
+            <p>Risk Probability: <strong>{{ probability }}%</strong></p>
+            <div class="prob-bar" style="width: {{ probability }}%"></div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
